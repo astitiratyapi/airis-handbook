@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIRIS Product Handbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/base.css" />
+  <link rel="stylesheet" href="src/styles/layout.css" />
+  <link rel="stylesheet" href="src/styles/components.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <img class="logo-img" src="logo_airis_color.png" alt="AIRIS PACS" />
+        <span class="logo-sub">Product Handbook</span>
+      </div>
+
+      <div class="sidebar-search">
+        <input type="text" placeholder="Cari chapter..." id="searchInput" />
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M9.5 9.5L12 12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <!-- injected by JS -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="version-badge">v1.0</span>
+        <span class="footer-text">AIRIS PACS Team</span>
+      </div>
+    </aside>
+
+    <!-- Mobile toggle -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- Main content -->
+    <main class="main" id="main">
+      <div class="content-area" id="contentArea">
+        <!-- injected by JS -->
+      </div>
+    </main>
+  </div>
+
+  <script src="src/data/chapters.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

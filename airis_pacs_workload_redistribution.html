@@ -1,0 +1,333 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.wrap { background: #1a1a1a; color: #e0e0e0; font-family: 'DM Sans', sans-serif; padding: 0; min-height: 600px; }
+.topbar { background: #111; border-bottom: 1px solid #2a2a2a; padding: 0 20px; display: flex; align-items: center; gap: 28px; height: 44px; }
+.topbar-brand { color: #fff; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.topbar-brand span { color: #5b9cf6; }
+.topbar-nav a { font-size: 12px; color: #888; padding: 0 14px; height: 44px; display: flex; align-items: center; border-bottom: 2px solid transparent; cursor: pointer; text-decoration: none; }
+.topbar-nav { display: flex; }
+.topbar-nav a.active { color: #fff; border-bottom-color: #5b9cf6; }
+.content { padding: 20px; }
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.page-title { font-size: 15px; font-weight: 500; color: #fff; }
+.filter-row { display: flex; gap: 10px; align-items: center; }
+.filter-select { background: #252525; border: 1px solid #333; color: #ccc; font-size: 12px; padding: 6px 28px 6px 10px; border-radius: 6px; appearance: none; cursor: pointer; }
+.btn-primary { background: #5b9cf6; color: #fff; font-size: 12px; padding: 6px 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; }
+.metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.metric-card { background: #222; border: 1px solid #2e2e2e; border-radius: 8px; padding: 14px 16px; }
+.metric-label { font-size: 11px; color: #666; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
+.metric-value { font-size: 22px; font-weight: 500; color: #fff; line-height: 1; }
+.metric-sub { font-size: 11px; color: #555; margin-top: 4px; }
+.main-grid { display: grid; grid-template-columns: 1fr 284px; gap: 14px; }
+.panel { background: #222; border: 1px solid #2e2e2e; border-radius: 8px; padding: 16px; }
+.panel-title { font-size: 12px; font-weight: 500; color: #999; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+.panel-title-sub { color: #555; font-weight: 400; font-size: 11px; text-transform: none; letter-spacing: 0; }
+.chart-area { position: relative; height: 240px; }
+.legend-row { display: flex; gap: 16px; margin-bottom: 12px; font-size: 11px; color: #666; flex-wrap: wrap; }
+.legend-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+.rad-table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+.rad-table th { color: #555; font-weight: 500; text-align: left; padding: 6px 8px; border-bottom: 1px solid #2a2a2a; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+.rad-table td { padding: 8px 8px; border-bottom: 1px solid #252525; color: #ccc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rad-table tr:last-child td { border-bottom: none; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; padding: 2px 8px; border-radius: 4px; font-weight: 500; white-space: nowrap; }
+.badge.normal { background: #1a2e1a; color: #4caf50; border: 1px solid #2a4a2a; }
+.badge.warn { background: #2e2710; color: #f5a623; border: 1px solid #4a3a10; }
+.badge.over { background: #2e1515; color: #e55; border: 1px solid #4a2020; }
+.progress-bar { background: #2a2a2a; border-radius: 3px; height: 4px; margin-top: 4px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; }
+.right-col { display: flex; flex-direction: column; gap: 14px; }
+
+.insight-banner { background: #1e2430; border: 1px solid #2a3a50; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+.insight-banner-title { font-size: 11px; color: #5b9cf6; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.insight-stats { display: flex; gap: 16px; }
+.insight-stat { }
+.insight-stat-val { font-size: 18px; font-weight: 500; color: #fff; line-height: 1; }
+.insight-stat-lbl { font-size: 10px; color: #666; margin-top: 2px; }
+
+.reco-item { background: #1e1e1e; border: 1px solid #2e2e2e; border-radius: 8px; padding: 12px; margin-bottom: 8px; }
+.reco-item:last-child { margin-bottom: 0; }
+.reco-item.urgent { border-left: 3px solid #e55; border-radius: 0 8px 8px 0; }
+.reco-item.warn { border-left: 3px solid #f5a623; border-radius: 0 8px 8px 0; }
+.reco-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.reco-tag { font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 500; }
+.reco-tag.urgent { background: #2e1515; color: #e55; border: 1px solid #4a2020; }
+.reco-tag.warn { background: #2e2710; color: #f5a623; border: 1px solid #4a3a10; }
+.reco-count { font-size: 11px; color: #555; }
+.reco-flow { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.reco-person { display: flex; flex-direction: column; }
+.reco-name { font-size: 12px; color: #ddd; font-weight: 500; }
+.reco-load { font-size: 10px; color: #666; margin-top: 1px; }
+.reco-load.over { color: #e55; }
+.reco-load.warn { color: #f5a623; }
+.reco-load.ok { color: #4caf50; }
+.reco-arrow { color: #5b9cf6; font-size: 14px; flex-shrink: 0; }
+.reco-modality { display: inline-block; font-size: 10px; background: #252525; color: #888; padding: 1px 6px; border-radius: 3px; margin-right: 4px; }
+.reco-action { width: 100%; background: #1a2840; border: 1px solid #2a4060; color: #5b9cf6; font-size: 11px; padding: 6px 10px; border-radius: 5px; cursor: pointer; text-align: center; font-weight: 500; margin-top: 8px; }
+.reco-action:hover { background: #1e3050; }
+
+.insight-card { background: #1a2a1a; border: 1px solid #2a3a2a; border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; }
+.insight-card:last-child { margin-bottom: 0; }
+.insight-card.amber { background: #251e0e; border-color: #3a2e10; }
+.insight-card.red { background: #221414; border-color: #3a2020; }
+.insight-card.blue { background: #141e2e; border-color: #20304a; }
+.insight-icon { font-size: 14px; margin-bottom: 6px; }
+.insight-text { font-size: 12px; color: #bbb; line-height: 1.5; }
+.insight-text strong { color: #fff; font-weight: 500; }
+.insight-metric { font-size: 20px; font-weight: 500; color: #fff; line-height: 1; margin-bottom: 2px; }
+.insight-metric.red { color: #e55; }
+.insight-metric.amber { color: #f5a623; }
+.insight-metric.green { color: #4caf50; }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="topbar-brand"><span>AIRIS</span> PACS</div>
+    <div class="topbar-nav">
+      <a class="active">Statistic Dashboard</a>
+      <a>Admin Worklist</a>
+      <a>Radiology Worklist</a>
+      <a>AI Modules</a>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="page-header">
+      <div class="page-title">Workload Distribution — Radiologist</div>
+      <div class="filter-row">
+        <select class="filter-select"><option>Today</option><option selected>This Week</option><option>This Month</option></select>
+        <select class="filter-select"><option>All Modalities</option><option>CT</option><option>MRI</option><option>CR</option><option>US</option></select>
+        <button class="btn-primary">Apply</button>
+      </div>
+    </div>
+
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-label">Total Active Studies</div>
+        <div class="metric-value">142</div>
+        <div class="metric-sub">this week</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Assigned</div>
+        <div class="metric-value" style="color:#5b9cf6">89</div>
+        <div class="metric-sub">63% of total</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Overloaded Radiologists</div>
+        <div class="metric-value" style="color:#e55">2</div>
+        <div class="metric-sub">above threshold (20)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Studies to Redistribute</div>
+        <div class="metric-value" style="color:#f5a623">15</div>
+        <div class="metric-sub">from 2 radiologists</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div>
+        <div class="panel" style="margin-bottom:14px">
+          <div class="panel-title">
+            Studies per radiologist
+            <span class="panel-title-sub">6 Jun — 12 Jun 2026</span>
+          </div>
+          <div class="legend-row">
+            <span><span class="legend-dot" style="background:#5b9cf6"></span>Assigned studies</span>
+            <span><span class="legend-dot" style="background:#4caf50"></span>Normal</span>
+            <span><span class="legend-dot" style="background:#f5a623"></span>Near threshold</span>
+            <span><span class="legend-dot" style="background:#e55"></span>Overloaded</span>
+          </div>
+          <div class="chart-area">
+            <canvas id="workloadChart" role="img" aria-label="Bar chart of studies per radiologist. Farida 28 (overloaded), Bambang 24 (near threshold), others normal.">Farida 28, Bambang 24, Rizky 18, Sinta 16, Eko 14, Dewi 12, Hendra 9.</canvas>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Detailed breakdown</div>
+          <table class="rad-table">
+            <colgroup>
+              <col style="width:26%"><col style="width:10%"><col style="width:11%"><col style="width:10%"><col style="width:16%"><col style="width:13%"><col style="width:14%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Radiologist</th><th>Assigned</th><th>Completed</th><th>Pending</th><th>Modalities</th><th>Load</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="color:#ddd;font-weight:500">Dr. Farida S.</td><td style="color:#e55;font-weight:500">28</td><td style="color:#4caf50">19</td><td style="color:#888">9</td><td>CT, MRI</td>
+                <td><div style="font-size:10px;color:#e55;margin-bottom:2px">140%</div><div class="progress-bar"><div class="progress-fill" style="width:100%;background:#e55"></div></div></td>
+                <td><span class="badge over">Overloaded</span></td>
+              </tr>
+              <tr>
+                <td style="color:#ddd;font-weight:500">Dr. Bambang H.</td><td style="color:#f5a623;font-weight:500">24</td><td style="color:#4caf50">16</td><td style="color:#888">8</td><td>CT, CR</td>
+                <td><div style="font-size:10px;color:#f5a623;margin-bottom:2px">120%</div><div class="progress-bar"><div class="progress-fill" style="width:100%;background:#f5a623"></div></div></td>
+                <td><span class="badge warn">Near limit</span></td>
+              </tr>
+              <tr>
+                <td style="color:#ddd;font-weight:500">Dr. Rizky P.</td><td style="color:#ccc;font-weight:500">18</td><td style="color:#4caf50">13</td><td style="color:#888">5</td><td>MRI</td>
+                <td><div style="font-size:10px;color:#666;margin-bottom:2px">90%</div><div class="progress-bar"><div class="progress-fill" style="width:90%;background:#5b9cf6"></div></div></td>
+                <td><span class="badge normal">Normal</span></td>
+              </tr>
+              <tr>
+                <td style="color:#ddd;font-weight:500">Dr. Sinta W.</td><td style="color:#ccc;font-weight:500">16</td><td style="color:#4caf50">11</td><td style="color:#888">5</td><td>US, CR</td>
+                <td><div style="font-size:10px;color:#666;margin-bottom:2px">80%</div><div class="progress-bar"><div class="progress-fill" style="width:80%;background:#5b9cf6"></div></div></td>
+                <td><span class="badge normal">Normal</span></td>
+              </tr>
+              <tr>
+                <td style="color:#ddd;font-weight:500">Dr. Eko N.</td><td style="color:#ccc;font-weight:500">14</td><td style="color:#4caf50">10</td><td style="color:#888">4</td><td>CT</td>
+                <td><div style="font-size:10px;color:#666;margin-bottom:2px">70%</div><div class="progress-bar"><div class="progress-fill" style="width:70%;background:#5b9cf6"></div></div></td>
+                <td><span class="badge normal">Normal</span></td>
+              </tr>
+              <tr>
+                <td style="color:#ddd;font-weight:500">Dr. Dewi A.</td><td style="color:#ccc;font-weight:500">12</td><td style="color:#4caf50">9</td><td style="color:#888">3</td><td>MRI, US</td>
+                <td><div style="font-size:10px;color:#666;margin-bottom:2px">60%</div><div class="progress-bar"><div class="progress-fill" style="width:60%;background:#5b9cf6"></div></div></td>
+                <td><span class="badge normal">Normal</span></td>
+              </tr>
+              <tr>
+                <td style="color:#ddd;font-weight:500">Dr. Hendra K.</td><td style="color:#ccc;font-weight:500">9</td><td style="color:#4caf50">7</td><td style="color:#888">2</td><td>CR</td>
+                <td><div style="font-size:10px;color:#666;margin-bottom:2px">45%</div><div class="progress-bar"><div class="progress-fill" style="width:45%;background:#5b9cf6"></div></div></td>
+                <td><span class="badge normal">Normal</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="right-col">
+
+        <div class="panel" style="padding-bottom:14px">
+          <div class="panel-title" style="margin-bottom:10px">
+            Redistribution recommendations
+            <span class="panel-title-sub">auto-generated</span>
+          </div>
+
+          <div class="reco-item urgent">
+            <div class="reco-header">
+              <span class="reco-tag urgent">Urgent</span>
+              <span class="reco-count">8 studies</span>
+            </div>
+            <div class="reco-flow">
+              <div class="reco-person">
+                <div class="reco-name">Dr. Farida S.</div>
+                <div class="reco-load over">28 studies — 140%</div>
+              </div>
+              <div class="reco-arrow"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+              <div class="reco-person">
+                <div class="reco-name">Dr. Eko N.</div>
+                <div class="reco-load ok">14 → 19 studies</div>
+              </div>
+            </div>
+            <div>
+              <span class="reco-modality">CT</span>
+              <span style="font-size:10px;color:#666">5 studies pending, match modality</span>
+            </div>
+            <button class="reco-action" onclick="sendPrompt('Tampilkan detail 8 study CT dari Dr. Farida yang direkomendasikan dipindah ke Dr. Eko')">View studies to move ↗</button>
+          </div>
+
+          <div class="reco-item urgent" style="margin-top:8px">
+            <div class="reco-header">
+              <span class="reco-tag urgent">Urgent</span>
+              <span class="reco-count">4 studies</span>
+            </div>
+            <div class="reco-flow">
+              <div class="reco-person">
+                <div class="reco-name">Dr. Farida S.</div>
+                <div class="reco-load over">28 studies — 140%</div>
+              </div>
+              <div class="reco-arrow"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+              <div class="reco-person">
+                <div class="reco-name">Dr. Dewi A.</div>
+                <div class="reco-load ok">12 → 16 studies</div>
+              </div>
+            </div>
+            <div>
+              <span class="reco-modality">MRI</span>
+              <span style="font-size:10px;color:#666">4 studies pending, match modality</span>
+            </div>
+            <button class="reco-action" onclick="sendPrompt('Tampilkan detail 4 study MRI dari Dr. Farida yang direkomendasikan dipindah ke Dr. Dewi')">View studies to move ↗</button>
+          </div>
+
+          <div class="reco-item warn" style="margin-top:8px">
+            <div class="reco-header">
+              <span class="reco-tag warn">Suggested</span>
+              <span class="reco-count">3 studies</span>
+            </div>
+            <div class="reco-flow">
+              <div class="reco-person">
+                <div class="reco-name">Dr. Bambang H.</div>
+                <div class="reco-load warn">24 studies — 120%</div>
+              </div>
+              <div class="reco-arrow"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+              <div class="reco-person">
+                <div class="reco-name">Dr. Hendra K.</div>
+                <div class="reco-load ok">9 → 12 studies</div>
+              </div>
+            </div>
+            <div>
+              <span class="reco-modality">CR</span>
+              <span style="font-size:10px;color:#666">3 studies pending, match modality</span>
+            </div>
+            <button class="reco-action" onclick="sendPrompt('Tampilkan detail 3 study CR dari Dr. Bambang yang direkomendasikan dipindah ke Dr. Hendra')">View studies to move ↗</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title" style="margin-bottom:10px">Key insights</div>
+
+          <div class="insight-card red">
+            <div class="insight-metric red">+40%</div>
+            <div class="insight-text"><strong>Dr. Farida</strong> menanggung beban tertinggi — 140% dari kapasitas, berpotensi memperlambat turn-around time.</div>
+          </div>
+
+          <div class="insight-card amber">
+            <div class="insight-metric amber">15 studies</div>
+            <div class="insight-text">Dapat direlokasi minggu ini tanpa menambah beban radiolog lain melebihi threshold 20.</div>
+          </div>
+
+          <div class="insight-card blue">
+            <div class="insight-metric" style="color:#5b9cf6">Dr. Hendra</div>
+            <div class="insight-text">Kapasitas tersisa <strong>11 studies</strong> — kandidat terbaik untuk menerima redistribusi tambahan.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const THRESHOLD = 20;
+const names = ['Farida S.','Bambang H.','Rizky P.','Sinta W.','Eko N.','Dewi A.','Hendra K.'];
+const data = [28,24,18,16,14,12,9];
+const colors = data.map(v => v > THRESHOLD ? '#e55' : v >= THRESHOLD*0.8 ? '#f5a623' : '#5b9cf6');
+
+new Chart(document.getElementById('workloadChart'), {
+  type: 'bar',
+  data: {
+    labels: names,
+    datasets: [
+      { label: 'Studies', data, backgroundColor: colors, borderRadius: 4, borderSkipped: false },
+      { label: 'Threshold', data: Array(names.length).fill(THRESHOLD), type: 'line', borderColor: '#444', borderDash: [4,4], borderWidth: 1.5, pointRadius: 0, fill: false }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#1e1e1e', borderColor: '#333', borderWidth: 1,
+        titleColor: '#ccc', bodyColor: '#999',
+        callbacks: { label: ctx => ctx.dataset.type === 'line' ? 'Threshold: 20' : `Studies: ${ctx.raw}` }
+      }
+    },
+    scales: {
+      x: { ticks: { color: '#666', font: { size: 11 }, autoSkip: false }, grid: { color: '#252525' } },
+      y: { ticks: { color: '#666', font: { size: 11 }, stepSize: 5 }, grid: { color: '#252525' }, min: 0, max: 35 }
+    }
+  }
+});
+</script>

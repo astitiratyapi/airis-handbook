@@ -1,0 +1,331 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: transparent; }
+  .wrap { background: #1a1a1a; color: #e0e0e0; font-family: 'DM Sans', sans-serif; padding: 0; min-height: 600px; }
+  .topbar { background: #111; border-bottom: 1px solid #2a2a2a; padding: 0 20px; display: flex; align-items: center; gap: 28px; height: 44px; }
+  .topbar-brand { color: #fff; font-size: 13px; font-weight: 500; letter-spacing: 0.02em; display: flex; align-items: center; gap: 8px; }
+  .topbar-brand span { color: #5b9cf6; }
+  .topbar-nav { display: flex; gap: 0; }
+  .topbar-nav a { font-size: 12px; color: #888; padding: 0 14px; height: 44px; display: flex; align-items: center; border-bottom: 2px solid transparent; cursor: pointer; text-decoration: none; }
+  .topbar-nav a.active { color: #fff; border-bottom-color: #5b9cf6; }
+  .content { padding: 20px; }
+  .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .page-title { font-size: 15px; font-weight: 500; color: #fff; }
+  .filter-row { display: flex; gap: 10px; align-items: center; }
+  .filter-select { background: #252525; border: 1px solid #333; color: #ccc; font-size: 12px; padding: 6px 28px 6px 10px; border-radius: 6px; appearance: none; cursor: pointer; }
+  .btn-primary { background: #5b9cf6; color: #fff; font-size: 12px; padding: 6px 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; }
+  .metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .metric-card { background: #222; border: 1px solid #2e2e2e; border-radius: 8px; padding: 14px 16px; }
+  .metric-label { font-size: 11px; color: #666; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
+  .metric-value { font-size: 22px; font-weight: 500; color: #fff; line-height: 1; }
+  .metric-sub { font-size: 11px; color: #555; margin-top: 4px; }
+  .metric-value.warn { color: #f5a623; }
+  .metric-value.danger { color: #e55; }
+  .main-grid { display: grid; grid-template-columns: 1fr 280px; gap: 14px; }
+  .panel { background: #222; border: 1px solid #2e2e2e; border-radius: 8px; padding: 16px; }
+  .panel-title { font-size: 12px; font-weight: 500; color: #999; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+  .panel-title span { color: #666; font-weight: 400; font-size: 11px; text-transform: none; letter-spacing: 0; }
+  .chart-area { position: relative; height: 240px; }
+  .legend-row { display: flex; gap: 16px; margin-bottom: 12px; font-size: 11px; color: #666; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+  .table-panel { }
+  .rad-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .rad-table th { color: #555; font-weight: 500; text-align: left; padding: 6px 8px; border-bottom: 1px solid #2a2a2a; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .rad-table td { padding: 8px 8px; border-bottom: 1px solid #252525; color: #ccc; }
+  .rad-table tr:last-child td { border-bottom: none; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+  .badge.normal { background: #1a2e1a; color: #4caf50; border: 1px solid #2a4a2a; }
+  .badge.warn { background: #2e2710; color: #f5a623; border: 1px solid #4a3a10; }
+  .badge.over { background: #2e1515; color: #e55; border: 1px solid #4a2020; }
+  .progress-bar { background: #2a2a2a; border-radius: 3px; height: 4px; margin-top: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; }
+  .right-col { display: flex; flex-direction: column; gap: 14px; }
+  .mini-list { }
+  .mini-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #2a2a2a; }
+  .mini-item:last-child { border-bottom: none; }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; flex-shrink: 0; }
+  .mini-name { font-size: 12px; color: #ccc; flex: 1; }
+  .mini-count { font-size: 12px; font-weight: 500; }
+  .alert-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #2a2a2a; }
+  .alert-item:last-child { border-bottom: none; }
+  .alert-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+  .alert-text { font-size: 12px; color: #bbb; line-height: 1.4; }
+  .alert-time { font-size: 10px; color: #555; margin-top: 2px; }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="topbar-brand"><span>AIRIS</span> PACS</div>
+    <div class="topbar-nav">
+      <a class="active">Statistic Dashboard</a>
+      <a>Admin Worklist</a>
+      <a>Radiology Worklist</a>
+      <a>AI Modules</a>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="page-header">
+      <div class="page-title">Workload Distribution — Radiologist</div>
+      <div class="filter-row">
+        <select class="filter-select" id="periodFilter">
+          <option>Today</option>
+          <option selected>This Week</option>
+          <option>This Month</option>
+          <option>Custom Range</option>
+        </select>
+        <select class="filter-select" id="modalityFilter">
+          <option>All Modalities</option>
+          <option>CT</option>
+          <option>MRI</option>
+          <option>CR</option>
+          <option>US</option>
+        </select>
+        <button class="btn-primary" onclick="refreshData()">Apply</button>
+      </div>
+    </div>
+
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-label">Total Active Studies</div>
+        <div class="metric-value" id="m-total">142</div>
+        <div class="metric-sub">this week</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Assigned</div>
+        <div class="metric-value" style="color:#5b9cf6" id="m-assigned">89</div>
+        <div class="metric-sub">63% of total</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Overloaded Radiologists</div>
+        <div class="metric-value danger" id="m-over">2</div>
+        <div class="metric-sub">above threshold</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Avg Studies / Radiologist</div>
+        <div class="metric-value warn" id="m-avg">17.8</div>
+        <div class="metric-sub">threshold: 20</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div>
+        <div class="panel" style="margin-bottom: 14px;">
+          <div class="panel-title">
+            Studies per radiologist
+            <span id="period-label">6 Jun — 12 Jun 2026</span>
+          </div>
+          <div class="legend-row">
+            <span><span class="legend-dot" style="background:#5b9cf6"></span>Assigned studies</span>
+            <span><span class="legend-dot" style="background:#2d4a2d; border: 1px solid #4caf50"></span>Normal load</span>
+            <span><span class="legend-dot" style="background:#f5a623"></span>Near threshold</span>
+            <span><span class="legend-dot" style="background:#e55"></span>Overloaded</span>
+          </div>
+          <div class="chart-area">
+            <canvas id="workloadChart" role="img" aria-label="Bar chart of studies per radiologist. Farida has 28 studies (overloaded), Bambang has 24 (near threshold). Others are in normal range.">Radiologist workload: Farida 28, Bambang 24, Rizky 18, Sinta 16, Eko 14, Dewi 12, Hendra 9.</canvas>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Detailed breakdown</div>
+          <table class="rad-table">
+            <thead>
+              <tr>
+                <th>Radiologist</th>
+                <th>Assigned</th>
+                <th>Completed</th>
+                <th>Pending</th>
+                <th>Modalities</th>
+                <th>Load</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="panel">
+          <div class="panel-title">Top load</div>
+          <div class="mini-list" id="topList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Alerts</div>
+          <div id="alertList">
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#e55"></div>
+              <div>
+                <div class="alert-text">Dr. Farida has exceeded study threshold (28/20)</div>
+                <div class="alert-time">2 jam lalu</div>
+              </div>
+            </div>
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#f5a623"></div>
+              <div>
+                <div class="alert-text">Dr. Bambang approaching threshold (24/20)</div>
+                <div class="alert-time">4 jam lalu</div>
+              </div>
+            </div>
+            <div class="alert-item">
+              <div class="alert-dot" style="background:#5b9cf6"></div>
+              <div>
+                <div class="alert-text">3 unassigned CT studies need radiologist</div>
+                <div class="alert-time">30 menit lalu</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Modality split</div>
+          <div class="chart-area" style="height: 160px;">
+            <canvas id="modalityChart" role="img" aria-label="Donut chart of study modality split. CT 38%, MRI 27%, CR 20%, US 15%.">CT 38%, MRI 27%, CR 20%, US 15%.</canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const THRESHOLD = 20;
+const radiologists = [
+  { name: 'Dr. Farida S.', initials: 'FS', color: '#e55', studies: 28, completed: 19, modalities: ['CT','MRI'] },
+  { name: 'Dr. Bambang H.', initials: 'BH', color: '#f5a623', studies: 24, completed: 16, modalities: ['CT','CR'] },
+  { name: 'Dr. Rizky P.', initials: 'RP', color: '#5b9cf6', studies: 18, completed: 13, modalities: ['MRI'] },
+  { name: 'Dr. Sinta W.', initials: 'SW', color: '#5b9cf6', studies: 16, completed: 11, modalities: ['US','CR'] },
+  { name: 'Dr. Eko N.', initials: 'EN', color: '#4caf50', studies: 14, completed: 10, modalities: ['CT'] },
+  { name: 'Dr. Dewi A.', initials: 'DA', color: '#4caf50', studies: 12, completed: 9, modalities: ['MRI','US'] },
+  { name: 'Dr. Hendra K.', initials: 'HK', color: '#4caf50', studies: 9, completed: 7, modalities: ['CR'] },
+];
+
+function getStatus(s) {
+  if (s > THRESHOLD) return { label: 'Overloaded', cls: 'over' };
+  if (s >= THRESHOLD * 0.8) return { label: 'Near limit', cls: 'warn' };
+  return { label: 'Normal', cls: 'normal' };
+}
+
+function getBarColor(s) {
+  if (s > THRESHOLD) return '#e55';
+  if (s >= THRESHOLD * 0.8) return '#f5a623';
+  return '#5b9cf6';
+}
+
+function buildTable() {
+  const tb = document.getElementById('tableBody');
+  tb.innerHTML = radiologists.map(r => {
+    const st = getStatus(r.studies);
+    const pct = Math.min(100, Math.round(r.studies / THRESHOLD * 100));
+    const fillColor = getBarColor(r.studies);
+    const pending = r.studies - r.completed;
+    return `<tr>
+      <td style="color:#ddd;font-weight:500">${r.name}</td>
+      <td style="color:#fff;font-weight:500">${r.studies}</td>
+      <td style="color:#4caf50">${r.completed}</td>
+      <td style="color:#888">${pending}</td>
+      <td style="color:#777">${r.modalities.join(', ')}</td>
+      <td style="min-width:70px">
+        <div style="font-size:10px;color:#666;margin-bottom:2px">${pct}%</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${fillColor}"></div></div>
+      </td>
+      <td><span class="badge ${st.cls}">${st.label}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function buildTopList() {
+  const list = document.getElementById('topList');
+  list.innerHTML = radiologists.slice(0,5).map(r => {
+    const avatarBg = r.color + '22';
+    return `<div class="mini-item">
+      <div class="avatar" style="background:${avatarBg};color:${r.color}">${r.initials}</div>
+      <div class="mini-name">${r.name}</div>
+      <div class="mini-count" style="color:${r.color}">${r.studies}</div>
+    </div>`;
+  }).join('');
+}
+
+function buildBarChart() {
+  const labels = radiologists.map(r => r.name.replace('Dr. ', ''));
+  const data = radiologists.map(r => r.studies);
+  const colors = radiologists.map(r => getBarColor(r.studies));
+  new Chart(document.getElementById('workloadChart'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Studies assigned',
+        data,
+        backgroundColor: colors,
+        borderRadius: 4,
+        borderSkipped: false,
+      }, {
+        label: 'Threshold',
+        data: Array(radiologists.length).fill(THRESHOLD),
+        type: 'line',
+        borderColor: '#444',
+        borderDash: [4,4],
+        borderWidth: 1.5,
+        pointRadius: 0,
+        fill: false,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: {
+        backgroundColor: '#1e1e1e',
+        borderColor: '#333',
+        borderWidth: 1,
+        titleColor: '#ccc',
+        bodyColor: '#999',
+        callbacks: {
+          label: ctx => ctx.dataset.type === 'line' ? `Threshold: ${THRESHOLD}` : `Studies: ${ctx.raw}`
+        }
+      }},
+      scales: {
+        x: { ticks: { color: '#666', font: { size: 11 } }, grid: { color: '#252525' } },
+        y: { ticks: { color: '#666', font: { size: 11 }, stepSize: 5 }, grid: { color: '#252525' }, min: 0, max: 35 }
+      }
+    }
+  });
+}
+
+function buildDonut() {
+  new Chart(document.getElementById('modalityChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['CT', 'MRI', 'CR', 'US'],
+      datasets: [{ data: [38, 27, 20, 15], backgroundColor: ['#5b9cf6','#7c6af6','#4caf50','#f5a623'], borderWidth: 0 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      cutout: '65%',
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#1e1e1e', borderColor: '#333', borderWidth: 1,
+          titleColor: '#ccc', bodyColor: '#999',
+          callbacks: { label: ctx => `${ctx.label}: ${ctx.raw}%` }
+        }
+      }
+    }
+  });
+}
+
+function refreshData() {
+  const period = document.getElementById('periodFilter').value;
+  const labels = { 'Today': 'Hari ini, 5 Jun 2026', 'This Week': '6 Jun — 12 Jun 2026', 'This Month': 'Jun 2026', 'Custom Range': 'Custom Range' };
+  document.getElementById('period-label').textContent = labels[period] || period;
+}
+
+buildTable();
+buildTopList();
+buildBarChart();
+buildDonut();
+</script>

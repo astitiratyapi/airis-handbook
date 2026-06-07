@@ -1,0 +1,75 @@
+:root {
+  /* ── Backgrounds ── */
+  --bg-base:        #FFFFFF;
+  --bg-surface:     #F8F9FA;
+  --bg-elevated:    #F1F3F5;
+  --bg-hover:       #E9ECEF;
+  --bg-active:      #DEE2E6;
+
+  /* ── Borders ── */
+  --border-subtle:  rgba(27,81,216,0.06);
+  --border-default: rgba(27,81,216,0.12);
+  --border-strong:  rgba(27,81,216,0.20);
+
+  /* ── AIRIS brand palette ── */
+  --accent-blue:        #1B51D8;
+  --accent-blue-dim:    rgba(27,81,216,0.08);
+  --accent-blue-glow:   rgba(27,81,216,0.05);
+
+  --accent-orange:      #E86A1A;
+  --accent-orange-dim:  rgba(232,106,26,0.10);
+  --accent-purple:      #6B3FA0;
+  --accent-purple-dim:  rgba(107,63,160,0.10);
+  --accent-green:       #46B740;
+  --accent-green-dim:   rgba(70,183,64,0.10);
+  --accent-yellow:      #E6D728;
+  --accent-yellow-dim:  rgba(230,215,40,0.10);
+
+  /* ── Text ── */
+  --text-primary:   #0F1117;
+  --text-secondary: #4B5563;
+  --text-muted:     #9CA3AF;
+  --text-inverse:   #FFFFFF;
+
+  /* ── Typography ── */
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'Plus Jakarta Sans', monospace;
+
+  --text-xs:   11px;
+  --text-sm:   13px;
+  --text-base: 15px;
+  --text-md:   17px;
+  --text-lg:   22px;
+  --text-xl:   28px;
+  --text-2xl:  36px;
+  --text-3xl:  48px;
+
+  /* ── Spacing ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── Radius ── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* ── Layout ── */
+  --sidebar-width: 260px;
+  --header-h: 60px;
+
+  /* ── Transitions ── */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 380ms;
+}
