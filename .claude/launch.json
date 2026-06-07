@@ -4,7 +4,7 @@
     {
       "name": "airis-handbook",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "4322", "--directory", "Product Handbook"],
+      "runtimeArgs": ["-m", "http.server", "4322", "--directory", "product-handbook"],
       "port": 4322
     }
   ]
