@@ -742,6 +742,35 @@ Mulai dari lacak perjalanan studi (dari studi masuk sampai laporan selesai), ber
       {
         title: 'F. Radiologist Feedback Table',
         body: `Menampilkan daftar feedback yang diberikan radiolog terhadap hasil AI dan menyediakan insight kualitatif mengenai alasan radiolog menyukai atau mengoreksi hasil AI.`
+      },
+      {
+        title: 'Glosarium',
+        glossary: [
+          { term: 'AI Module', def: 'Komponen kecerdasan buatan yang menganalisis pemeriksaan tertentu, misalnya CXR, Brain Hemorrhage, Lung Nodule, atau Kidney Stones.' },
+          { term: 'Auto-generate AI', def: 'Toggle yang membuat sistem otomatis menjalankan modul AI untuk setiap studi yang masuk tanpa perlu trigger manual.' },
+          { term: 'Subscribed', def: 'Status langganan modul AI yang menandakan modul aktif dan dapat digunakan.' },
+          { term: 'License Type', def: 'Jenis lisensi modul AI, misalnya Free atau berbayar.' },
+          { term: 'AI Job', def: 'Satu proses eksekusi modul AI terhadap sebuah pemeriksaan.' },
+          { term: 'Jobs ID', def: 'Nomor unik yang mengidentifikasi setiap job AI.' },
+          { term: 'Check In Time', def: 'Waktu saat proses AI mulai dijalankan.' },
+          { term: 'Completed Time', def: 'Waktu saat proses AI selesai.' },
+          { term: 'Waiting Time', def: 'Lama waktu job berada dalam antrian sebelum diproses.' },
+          { term: 'Total Running Time', def: 'Total durasi proses AI berjalan.' },
+          { term: 'In Queue', def: 'Status job yang sedang menunggu giliran untuk diproses.' },
+          { term: 'In Process', def: 'Status job yang sedang dijalankan oleh modul AI.' },
+          { term: 'Completed', def: 'Status job yang selesai diproses dengan berhasil.' },
+          { term: 'Failed', def: 'Status job yang gagal diproses; biasanya disertai error code dan message.' },
+          { term: 'Canceled', def: 'Status job yang dibatalkan sebelum selesai.' },
+          { term: 'Avg CPU/GPU', def: 'Rata-rata penggunaan resource CPU/GPU selama proses AI berjalan.' },
+          { term: 'Urgency Score', def: 'Skor prioritas otomatis yang dihasilkan AI untuk menunjukkan tingkat kemendesakan sebuah studi.' },
+          { term: 'AI Summary', def: 'Ringkasan temuan otomatis dalam bahasa natural yang dihasilkan AI.' },
+          { term: 'AI Table of Findings', def: 'Tabel temuan terstruktur yang dideteksi AI beserta probabilitasnya.' },
+          { term: 'AI Segmentation', def: 'Hasil pemetaan area anatomi oleh AI yang ditampilkan sebagai overlay di atas gambar DICOM.' },
+          { term: 'Inferensi', def: 'Proses ketika modul AI menjalankan model untuk menganalisis gambar dan menghasilkan output.' },
+          { term: 'Like Rate', def: 'Persentase feedback positif dari pengguna terhadap hasil AI.' },
+          { term: 'Correctness Trend', def: 'Grafik tren akurasi/correctness AI dari waktu ke waktu untuk memantau konsistensi kualitas model.' },
+          { term: 'Radiologist Feedback', def: 'Penilaian dan catatan dari radiolog terhadap hasil AI yang dipakai tim AIRIS untuk meningkatkan akurasi model.' },
+        ]
       }
     ]
   },
