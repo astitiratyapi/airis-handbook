@@ -423,7 +423,9 @@ Namun saat mulai digunakan oleh radiolog, ternyata kebutuhan di lapangan berbeda
       },
       {
         title: 'Tab Performance',
-        body: `Kenapa ya terkadang sebuah laporan pasien lama selesai? Bagaimana evaluasi performa tim bulan ini? Semua ditampilkan disini.`
+        body: `Kenapa ya terkadang sebuah laporan pasien lama selesai? Bagaimana evaluasi performa tim bulan ini? Semua ditampilkan disini.
+
+Mulai dari lacak perjalanan studi (dari studi masuk sampai laporan selesai), berapa lama tiap proses check-in, pembacaan, penulisan laporan, sampai approval, dan evaluasi performa tim.`
       },
       {
         image: {
@@ -439,15 +441,7 @@ Namun saat mulai digunakan oleh radiolog, ternyata kebutuhan di lapangan berbeda
         }
       },
       {
-        features: [
-          { icon: '🗺️', name: 'Lacak perjalanan studi', desc: 'Dari studi masuk sampai laporan selesai, semua tahapan tercatat. Tidak ada yang terlewat.' },
-          { icon: '⏱️', name: 'Waktu per tahapan', desc: 'Tahu persis berapa lama tiap proses — check-in, pembacaan, penulisan laporan, sampai approval.' },
-          { icon: '📐', name: 'Turnaround Time (TAT)', desc: 'Ukur TAT per studi maupun per periode. Ini angka yang paling sering ditanya manajemen.' },
-          { icon: '🔍', name: 'Temukan bottleneck', desc: 'Lihat di mana proses paling sering macet — biar bisa diperbaiki sebelum jadi masalah besar.' },
-          { icon: '👥', name: 'Evaluasi performa tim', desc: 'Lihat siapa yang paling cepat dan siapa yang butuh support — berdasarkan data, bukan asumsi.' }
-        ]
-      },
-      {
+        body: `Pada statistic dashboard juga menampilkan data detail terkait TAT. Mengukur TAT per studi. Ini angka yang paling sering ditanya manajemen.`,
         image: {
           src: 'TAT.png',
           alt: 'Visualisasi Turnaround Time (TAT) per tahapan studi di Tab Performance'
@@ -455,22 +449,69 @@ Namun saat mulai digunakan oleh radiolog, ternyata kebutuhan di lapangan berbeda
       },
       {
         title: 'Tab Dashboard',
-        body: `Tab ini cocok digunakan untuk mengetahui kondisi layanan radiologi.`,
+        body: `Halaman dashboard merupakan tampilan ringkasan (overview) dari data performa pada sistem AIRIS PACS. Halaman ini menyajikan informasi dalam bentuk grafik dan indikator utama untuk memudahkan pengguna dalam melakukan monitoring dan analisis secara cepat.`,
+        image: {
+          src: 'dashboard.png',
+          alt: 'Tampilan ringkasan Tab Dashboard — Summary, Ranking, grafik analitik, dan monitoring TAT'
+        }
+      },
+      {
+        title: 'Summary',
         features: [
-          { icon: '🔢', name: 'Summary', desc: 'Total studi, total TAT, dan distribusi modality — semua dalam satu tampilan ringkas.' },
-          { icon: '🏆', name: 'Ranking', desc: 'Modality dan lokasi mana yang paling sibuk? Top 5 langsung kelihatan di sini.' },
-          { icon: '📈', name: 'Grafik analitik', desc: 'Lihat tren TAT dan distribusi prioritas studi — plus perbandingan dengan periode sebelumnya.' },
-          { icon: '👨‍⚕️', name: 'Performa tim', desc: 'TAT per radiolog dan per teknisi ditampilkan terpisah — jelas dan mudah dibandingkan.' }
+          { icon: '📋', name: 'Card Study', desc: 'Menampilkan total jumlah pemeriksaan (study) yang tercatat dalam periode waktu yang dipilih.' },
+          { icon: '⏱️', name: 'Card Employee Performance (Total T.A.T)', desc: 'Menunjukkan total waktu penyelesaian pekerjaan (Turn Around Time/TAT) oleh tenaga medis (radiolog dan teknisi), mulai dari proses awal hingga selesai.' },
+          { icon: '🩻', name: 'Card Modality', desc: 'Menampilkan jumlah pemeriksaan berdasarkan jenis modality (misalnya MR, XR, CT, USG), sehingga dapat diketahui distribusi penggunaan alat radiologi.' }
+        ]
+      },
+      {
+        title: 'Ranking',
+        features: [
+          { icon: '🏆', name: 'Top 5 Modality', desc: 'Menampilkan peringkat 5 modality dengan jumlah pemeriksaan terbanyak dalam periode tertentu.' },
+          { icon: '📍', name: 'Top 5 Location', desc: 'Menampilkan 5 lokasi atau departemen pada rumah sakit (misalnya IGD, ICU, dll) dengan jumlah pemeriksaan tertinggi.' },
+          { icon: '💳', name: 'Guarantor', desc: 'Menampilkan distribusi penjamin (misalnya BPJS, asuransi, umum) dalam bentuk grafik untuk melihat proporsi sumber pembiayaan pasien.' }
+        ]
+      },
+      {
+        title: 'Analitik Grafik',
+        features: [
+          { icon: '📈', name: 'Top Accumulated T.A.T', desc: 'Menampilkan akumulasi waktu penyelesaian (TAT) berdasarkan tahapan proses seperti Check In, Completed, Transcribed, dan Approved, serta perbandingan antar periode (misalnya bulan ini vs bulan sebelumnya).' },
+          { icon: '🚦', name: 'Priority', desc: 'Menampilkan distribusi jumlah pemeriksaan berdasarkan tingkat prioritas (Stat, High, Medium, Routine), termasuk perbandingan antar periode.' }
+        ]
+      },
+      {
+        title: 'Monitoring',
+        features: [
+          { icon: '👨‍⚕️', name: 'Total T.A.T of Radiologist', desc: 'Menampilkan performa radiologis berdasarkan waktu pengerjaan, mulai dari proses transcribed hingga approved, beserta total waktu yang dibutuhkan.' },
+          { icon: '🧑‍🔬', name: 'Total T.A.T of Technician', desc: 'Menampilkan performa radiografer berdasarkan waktu pengerjaan dari check-in hingga completed, serta total waktu keseluruhan.' }
         ]
       },
       {
         title: 'Tab Activity Log',
-        body: `Semua yang terjadi di sistem tercatat di sini.`,
+        body: `Halaman Activity Log digunakan untuk menampilkan riwayat aktivitas dan perpindahan data yang terjadi di dalam sistem AIRIS. Halaman ini membantu khususnya admin melakukan monitoring, audit, dan troubleshooting terhadap proses integrasi serta alur data radiologi.`,
+        image: {
+          src: 'activity_log.png',
+          alt: 'Tampilan Tab Activity Log — filter, tabel aktivitas, dan rekam jejak data sistem AIRIS'
+        }
+      },
+      {
+        title: 'Filter',
+        body: `Filter digunakan untuk mempercepat pencarian aktivitas tertentu berdasarkan:`,
         features: [
-          { icon: '🕐', name: 'Kronologis', desc: 'Aktivitas tersusun rapi dari yang terbaru — gampang ditelusuri kapanpun butuh.' },
-          { icon: '🔐', name: 'Audit trail', desc: 'Butuh investigasi atau laporan audit? Data lengkap tersedia — tidak ada aksi yang tidak tercatat.' },
-          { icon: '👤', name: 'Identifikasi user', desc: 'Setiap aktivitas terhubung ke user yang melakukannya. Transparan dan akuntabel.' }
+          { icon: '🧑', name: 'Patient Name', desc: 'Mencari log berdasarkan nama pasien.' },
+          { icon: '🔢', name: 'Accession Number', desc: 'Mencari log berdasarkan nomor accession/studi.' },
+          { icon: '🏷️', name: 'Event Type', desc: 'Menyaring log berdasarkan jenis aktivitas atau event yang terjadi.' }
         ]
+      },
+      {
+        title: 'Table',
+        body: `Menampilkan daftar aktivitas yang tercatat dalam sistem, meliputi: patient name, accession number, event type, dan timestamp.`
+      },
+      {
+        callout: {
+          type: 'info',
+          label: 'Tujuan',
+          text: 'Memungkinkan admin atau tim support melacak perjalanan data, memverifikasi proses integrasi, dan mengidentifikasi sumber masalah ketika terjadi kendala pada workflow radiologi.'
+        }
       }
     ]
   },
