@@ -218,6 +218,27 @@ Namun saat mulai digunakan oleh radiolog, ternyata kebutuhan di lapangan berbeda
           { icon: '✍️', name: 'Radiologist Feedback', desc: 'Bagian ini digunakan oleh radiolog untuk memberikan tanggapan terhadap hasil analisis AI.' },
           { icon: '👍', name: 'Reaction Feedback (Like/Unlike)', desc: 'Radiolog dapat memberikan reaksi cepat terhadap hasil analisis AI. Like (👍) menandakan hasil dinilai sesuai atau membantu, Unlike (👎) menandakan hasil kurang sesuai atau perlu diperbaiki.' }
         ]
+      },
+      {
+        title: 'Glosarium',
+        body: `Istilah-istilah yang sering muncul di AIRIS Worklist.`,
+        glossary: [
+          { term: 'Worklist', def: 'Daftar studi radiologi yang masuk ke sistem dan siap dibaca oleh radiolog.' },
+          { term: 'Smart Queue', def: 'Sistem pengurutan otomatis yang menampilkan studi berdasarkan urgensi klinis, bukan sekadar waktu masuk.' },
+          { term: 'Urgency Score', def: 'Skor 1-3 yang dihasilkan AI untuk menilai seberapa mendesak sebuah studi perlu dibaca. Semakin besar angkanya, semakin kritis.' },
+          { term: 'Stat', def: 'Prioritas tertinggi — studi yang harus dibaca segera karena kondisi pasien kritis.' },
+          { term: 'High', def: 'Prioritas tinggi — studi yang perlu dibaca lebih cepat dari antrian normal.' },
+          { term: 'Routine', def: 'Prioritas standar — studi reguler tanpa urgensi khusus.' },
+          { term: 'Examined', def: 'Status awal saat studi masuk ke worklist dan mulai direview.' },
+          { term: 'Transcribed', def: 'Laporan sudah mulai ditulis oleh PPDS atau radiolog, belum disahkan.' },
+          { term: 'Approved', def: 'Laporan telah diverifikasi dan disahkan oleh radiolog yang berwenang.' },
+          { term: 'Addendum Approved', def: 'Revisi laporan setelah Approved. Bisa dilakukan maksimal 5 kali dan tercatat dalam penilaian kinerja.' },
+          { term: 'Expertise', def: 'Panel untuk menulis, menyimpan, dan menyetujui laporan radiologi langsung dari worklist.' },
+          { term: 'Reading', def: 'Bagian laporan yang berisi temuan detail hasil analisis gambar medis.' },
+          { term: 'Conclusion', def: 'Bagian laporan yang berisi kesimpulan singkat dan representatif dari hasil pembacaan.' },
+          { term: 'Accession Number', def: 'Nomor unik yang mengidentifikasi setiap permintaan pemeriksaan dalam sistem radiologi.' },
+          { term: 'Modality', def: 'Jenis alat imaging yang digunakan — CR (X-Ray), CT, MRI, US (Ultrasound), dll.' }
+        ]
       }
     ]
   },
@@ -276,6 +297,26 @@ Namun saat mulai digunakan oleh radiolog, ternyata kebutuhan di lapangan berbeda
           src: 'expertise_viewer.png',
           alt: 'Panel Expertise untuk membuat laporan langsung dari AIRIS Viewer'
         }
+      },
+      {
+        title: 'Glosarium',
+        body: `Istilah teknis yang sering ditemui saat menggunakan AIRIS Viewer.`,
+        glossary: [
+          { term: 'DICOM', def: 'Digital Imaging and Communications in Medicine — format standar file gambar medis yang digunakan di seluruh dunia.' },
+          { term: 'Viewport', def: 'Area canvas utama di tengah viewer tempat gambar medis ditampilkan dan dianalisis.' },
+          { term: 'Window Level (W/L)', def: 'Pengaturan brightness dan kontras gambar untuk memperlihatkan detail jaringan yang berbeda.' },
+          { term: 'Slice', def: 'Satu potongan gambar dalam satu seri — misalnya slice ke-12 dari total 23 potongan CT scan.' },
+          { term: 'Series', def: 'Kelompok gambar dalam satu studi yang diambil dengan pengaturan atau sudut yang sama.' },
+          { term: 'MPR', def: 'Multi-Planar Reconstruction — fitur untuk melihat gambar dari berbagai sudut (axial, sagital, coronal) sekaligus.' },
+          { term: 'Segmentasi', def: 'Proses menandai atau memisahkan area tertentu pada gambar medis — bisa dilakukan manual atau otomatis oleh AI.' },
+          { term: 'Overlay', def: 'Lapisan visual yang ditampilkan di atas gambar DICOM — misalnya hasil segmentasi AI berupa warna transparan.' },
+          { term: 'CTR', def: 'Cardiothoracic Ratio — rasio lebar jantung terhadap lebar thorax. Nilai di atas 0.5 mengindikasikan kardiomegali.' },
+          { term: 'Anotasi', def: 'Tanda atau keterangan yang ditambahkan pada gambar medis untuk menandai area tertentu.' },
+          { term: 'Pan', def: 'Menggeser posisi gambar di layar tanpa mengubah zoom.' },
+          { term: 'ROI', def: 'Region of Interest — area tertentu pada gambar yang dipilih untuk dianalisis lebih detail.' },
+          { term: 'HU', def: 'Hounsfield Unit — satuan untuk mengukur densitas jaringan pada CT scan.' },
+          { term: 'Related Study', def: 'Studi-studi sebelumnya milik pasien yang sama, ditampilkan di panel kiri untuk perbandingan.' }
+        ]
       }
     ]
   },
@@ -332,6 +373,26 @@ Namun saat mulai digunakan oleh radiolog, ternyata kebutuhan di lapangan berbeda
           { icon: '🚪', name: 'Check-in', desc: 'Tandai pasien sudah datang. Status berubah dari Schedule → Arrived.' },
           { icon: '❌', name: 'Cancel', desc: 'Batalkan pemeriksaan. Status berubah dari Arrived → Canceled.' },
           { icon: '📥', name: 'Export Excel', desc: 'Unduh data worklist untuk keperluan pelaporan atau rekap.' }
+        ]
+      },
+      {
+        title: 'Glosarium',
+        body: `Istilah yang sering digunakan dalam alur kerja Radiology Worklist.`,
+        glossary: [
+          { term: 'Radiology Worklist', def: 'Daftar order pemeriksaan yang masuk dari SIMRS, dikelola oleh radiografer untuk proses operasional.' },
+          { term: 'SIMRS', def: 'Sistem Informasi Manajemen Rumah Sakit — sistem yang mengirimkan order pemeriksaan ke AIRIS.' },
+          { term: 'RIS', def: 'Radiology Information System — sistem yang mengelola scheduling dan order pemeriksaan radiologi.' },
+          { term: 'Order', def: 'Permintaan pemeriksaan radiologi yang dikirim oleh dokter melalui SIMRS.' },
+          { term: 'Check-in', def: 'Proses menandai bahwa pasien sudah datang dan siap menjalani pemeriksaan. Status berubah dari Schedule ke Arrived.' },
+          { term: 'Schedule', def: 'Status awal saat order masuk dari SIMRS — pasien belum datang ke fasilitas.' },
+          { term: 'Arrived', def: 'Status setelah pasien check-in — pasien sudah ada di fasilitas radiologi dan siap diperiksa.' },
+          { term: 'Completed', def: 'Status setelah pemeriksaan selesai — gambar sudah dikirim ke AIRIS.' },
+          { term: 'Canceled', def: 'Status pemeriksaan yang dibatalkan.' },
+          { term: 'Modalitas', def: 'Perangkat imaging yang melakukan pemeriksaan — CT scanner, MRI, X-Ray, Ultrasound, dll.' },
+          { term: 'Radiografer', def: 'Tenaga teknis radiologi yang bertanggung jawab mengoperasikan perangkat imaging dan memproses order.' },
+          { term: 'Schedule Date', def: 'Tanggal yang dijadwalkan untuk pemeriksaan berlangsung.' },
+          { term: 'Arrived Date', def: 'Tanggal aktual pasien datang dan check-in di fasilitas radiologi.' },
+          { term: 'Technician', def: 'Radiografer yang bertanggung jawab melakukan proses scan pada pasien.' }
         ]
       }
     ]
