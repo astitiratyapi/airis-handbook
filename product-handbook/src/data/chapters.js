@@ -406,6 +406,14 @@ Namun saat mulai digunakan oleh radiolog, ternyata kebutuhan di lapangan berbeda
     desc: 'Gambaran besar performa layanan radiologi — untuk manajemen dan kepala radiologi.',
     sections: [
       {
+        title: 'Pengguna Statistic Dashboard',
+        body: `Statistic Dashboard digunakan oleh beberapa peran dengan hak akses yang berbeda. Setiap peran punya kewenangan tersendiri dalam memantau performa layanan radiologi.`,
+        image: {
+          src: 'airis_statisticdashboard_role_access.png',
+          alt: 'Peran dan hak akses pengguna Statistic Dashboard'
+        }
+      },
+      {
         title: 'Dua tab, dua perspektif',
         body: `Statistic Dashboard hadir dalam dua tab dengan tujuan yang berbeda. Keduanya saling melengkapi untuk memantau performa radiologi dari sisi detail maupun gambaran besar.`,
         features: [
@@ -451,6 +459,14 @@ Namun saat mulai digunakan oleh radiolog, ternyata kebutuhan di lapangan berbeda
     title: 'AI Modules',
     desc: 'Kecerdasan buatan yang bekerja di balik layar — membantu radiolog lebih cepat, lebih akurat.',
     sections: [
+      {
+        title: 'Pengguna AI Modules',
+        body: `AI Modules digunakan oleh beberapa peran dengan hak akses yang berbeda. Setiap peran punya kewenangan tersendiri dalam mengakses dan memanfaatkan hasil analisis AI.`,
+        image: {
+          src: 'airis_AImodule_role_access.png',
+          alt: 'Peran dan hak akses pengguna AI Modules'
+        }
+      },
       {
         title: 'AI sebagai asisten, bukan pengganti',
         body: `Semua fitur AI di AIRIS dirancang dengan satu prinsip: AI membantu, manusia memutuskan. Tidak ada keputusan klinis yang dibuat sepenuhnya oleh sistem. Radiolog tetap menjadi otoritas tunggal dalam diagnosis.`,
