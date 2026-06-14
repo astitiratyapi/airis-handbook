@@ -658,6 +658,90 @@ Mulai dari lacak perjalanan studi (dari studi masuk sampai laporan selesai), ber
           { icon: '⚠️', name: 'Error Code and Message', desc: 'Menampilkan pesan kesalahan apabila proses AI gagal. Informasi ini dapat digunakan untuk analisis dan troubleshooting.' },
           { icon: '🔧', name: 'Action', desc: 'Menyediakan tombol aksi untuk melihat detail tambahan atau melakukan tindakan tertentu pada job AI.' }
         ]
+      },
+      {
+        title: 'Analytics & Feedback',
+        body: `Dashboard analitik untuk memantau performa dan kualitas hasil AI Module yang digunakan di AIRIS. Dashboard ini membantu admin, tim produk, atau tim AI mengevaluasi bagaimana model AI bekerja berdasarkan volume penggunaan, feedback radiolog, performa sistem, serta akurasi output yang dihasilkan.`,
+        image: {
+          src: 'analytics.png',
+          alt: 'Dashboard Analytics & Feedback: overview metrics, feedback summary, dan performa komponen AI'
+        }
+      },
+      {
+        title: 'Tujuan',
+        features: [
+          { icon: '📈', name: 'Memantau Penggunaan', desc: 'Memantau tingkat penggunaan AI Module.' },
+          { icon: '🎯', name: 'Mengukur Performa', desc: 'Mengukur performa dan kualitas hasil AI.' },
+          { icon: '🔍', name: 'Identifikasi Feedback Negatif', desc: 'Mengidentifikasi area yang sering mendapatkan feedback negatif dari radiolog.' },
+          { icon: '✅', name: 'Evaluasi Akurasi', desc: 'Mengevaluasi akurasi dan efektivitas setiap komponen AI.' }
+        ]
+      },
+      {
+        title: 'Komponen Utama Dashboard'
+      },
+      {
+        title: 'A. AI Module Selector & Period Filter',
+        body: `Digunakan untuk memilih AI Module yang ingin dianalisis (misalnya Brain Hemorrhage, Lung Nodule, Kidney, dll.) serta periode waktu analisis.`,
+        callout: {
+          type: 'tip',
+          label: 'Tujuan',
+          text: 'Memungkinkan evaluasi performa per AI Module dan rentang waktu tertentu.'
+        }
+      },
+      {
+        title: 'B. Overview Metrics',
+        body: `Menampilkan ringkasan indikator utama:`,
+        features: [
+          { icon: '📊', name: 'Total Cases Analyzed', desc: 'Jumlah studi yang diproses AI.' },
+          { icon: '👍', name: 'Global Like Rate', desc: 'Persentase feedback positif dari pengguna.' },
+          { icon: '🎮', name: 'Average GPU Memory', desc: 'Rata-rata penggunaan GPU saat inferensi.' },
+          { icon: '💾', name: 'Average RAM Memory', desc: 'Rata-rata penggunaan memori sistem.' }
+        ]
+      },
+      {
+        title: 'C. Feedback Summary',
+        body: `Terdiri dari dua bagian:`,
+        features: [
+          { icon: '🟢', name: 'Like Feedback Summary', desc: 'Distribusi feedback positif, negatif, dan tanpa feedback.' },
+          { icon: '🔴', name: 'Dislike Feedback Summary', desc: 'Menampilkan area AI yang paling sering mendapatkan feedback negatif, seperti Urgency Score, AI Summary, AI Table of Findings, dan Segmentation.' }
+        ]
+      },
+      {
+        callout: {
+          type: 'tip',
+          label: 'Tujuan',
+          text: 'Membantu mengidentifikasi bagian AI yang perlu ditingkatkan.'
+        }
+      },
+      {
+        title: 'D. Correctness Trend',
+        body: `Grafik tren nilai correctness atau akurasi AI dari waktu ke waktu.`,
+        callout: {
+          type: 'tip',
+          label: 'Tujuan',
+          text: 'Memantau konsistensi kualitas model dan mendeteksi penurunan performa.'
+        }
+      },
+      {
+        title: 'E. AI Component Performance',
+        body: `Menampilkan metrik spesifik untuk setiap fitur AI:`,
+        features: [
+          { icon: '🚦', name: 'Urgency Score', desc: 'Tingkat akurasi penilaian prioritas kasus.' },
+          { icon: '📝', name: 'AI Summary', desc: 'Kualitas ringkasan otomatis yang dihasilkan AI.' },
+          { icon: '📋', name: 'AI Table of Findings', desc: 'Akurasi temuan yang berhasil dideteksi AI.' },
+          { icon: '🎨', name: 'AI Segmentation', desc: 'Akurasi area segmentasi dan perhitungan yang dilakukan AI.' }
+        ]
+      },
+      {
+        callout: {
+          type: 'tip',
+          label: 'Tujuan',
+          text: 'Mengevaluasi performa setiap komponen AI secara terpisah.'
+        }
+      },
+      {
+        title: 'F. Radiologist Feedback Table',
+        body: `Menampilkan daftar feedback yang diberikan radiolog terhadap hasil AI dan menyediakan insight kualitatif mengenai alasan radiolog menyukai atau mengoreksi hasil AI.`
       }
     ]
   },
