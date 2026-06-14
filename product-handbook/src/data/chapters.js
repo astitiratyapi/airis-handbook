@@ -414,39 +414,46 @@ Namun saat mulai digunakan oleh radiolog, ternyata kebutuhan di lapangan berbeda
         }
       },
       {
-        title: 'Dua tab, dua perspektif',
-        body: `Statistic Dashboard hadir dalam dua tab dengan tujuan yang berbeda. Keduanya saling melengkapi untuk memantau performa radiologi dari sisi detail maupun gambaran besar.`,
+        body: `Statistic Dashboard punya tiga tab — masing-masing menjawab pertanyaan yang berbeda. Mau lihat detail per studi? Ada. Mau lihat gambaran besar dalam bentuk dashboard? Ada juga.`,
         features: [
-          { icon: '📋', name: 'Tab Performance', desc: 'Data detail per studi — siapa yang membaca, berapa lama TAT-nya, kapan selesai. Cocok untuk audit dan evaluasi individual.' },
-          { icon: '📊', name: 'Tab Dashboard', desc: 'Ringkasan visual dalam bentuk grafik dan kartu metrik. Cocok untuk monitoring harian dan rapat evaluasi manajemen.' }
+          { icon: '📋', name: 'Performance', desc: 'Menampilkan perjalanan setiap studi secara detail. Berapa lama waktu yang dihabiskan tiap tahapan, siapa yang mengerjakan, dan di mana kendala prosesnya.' },
+          { icon: '📊', name: 'Dashboard', desc: 'Ringkasan visual yang langsung bisa dibaca sekilas — digunakan radiographer atau radiologist untuk bahan rapat atau monitoring harian.' },
+          { icon: '📝', name: 'Activity Log', desc: 'Menampilkan list rekam jejak semua aktivitas di sistem.' }
         ]
       },
       {
-        title: 'Tab Dashboard: monitoring sekilas pandang',
-        body: `Di sinilah manajemen biasanya memulai hari — melihat angka-angka penting dalam satu tampilan.`,
+        title: 'Tab Performance',
+        body: `Kenapa ya terkadang sebuah laporan pasien lama selesai? Bagaimana evaluasi performa tim bulan ini? Semua ditampilkan disini.`,
         features: [
-          { icon: '🔢', name: 'Total studi', desc: 'Jumlah pemeriksaan dalam periode yang dipilih, breakdown per modality (MR, CT, CR, USG, dll).' },
-          { icon: '⏱️', name: 'Turnaround Time (TAT)', desc: 'Rata-rata waktu dari studi masuk hingga laporan approved. Metrik utama efisiensi radiologi.' },
-          { icon: '🏆', name: 'Top 5 Modality & Lokasi', desc: 'Modalitas dan departemen dengan volume tertinggi — termasuk distribusi penjamin (BPJS, asuransi, umum).' },
-          { icon: '👨‍⚕️', name: 'Performa radiolog & teknisi', desc: 'TAT per individu — dari transcribed hingga approved untuk radiolog, check-in hingga completed untuk teknisi.' }
-        ]
-      },
-      {
-        title: 'Tab Performance: untuk audit mendalam',
-        body: `Tab Performance menampilkan data per studi secara detail — cocok untuk laporan bulanan, evaluasi SLA, dan identifikasi bottleneck operasional.`,
+          { icon: '🗺️', name: 'Lacak perjalanan studi', desc: 'Dari studi masuk sampai laporan selesai, semua tahapan tercatat. Tidak ada yang terlewat.' },
+          { icon: '⏱️', name: 'Waktu per tahapan', desc: 'Tahu persis berapa lama tiap proses — check-in, pembacaan, penulisan laporan, sampai approval.' },
+          { icon: '📐', name: 'Turnaround Time (TAT)', desc: 'Ukur TAT per studi maupun per periode. Ini angka yang paling sering ditanya manajemen.' },
+          { icon: '🔍', name: 'Temukan bottleneck', desc: 'Lihat di mana proses paling sering macet — biar bisa diperbaiki sebelum jadi masalah besar.' },
+          { icon: '👥', name: 'Evaluasi performa tim', desc: 'Lihat siapa yang paling cepat dan siapa yang butuh support — berdasarkan data, bukan asumsi.' }
+        ],
         callout: {
           type: 'info',
-          label: 'Cara pakai',
-          text: 'Filter berdasarkan institusi, lokasi, departemen, modality, atau approver — lalu export ke Excel untuk analisis lebih lanjut di luar sistem.'
+          label: 'Tips',
+          text: 'Filter dulu datanya — by institusi, lokasi, modality, atau approver — baru export ke Excel kalau mau analisis lebih dalam di luar sistem.'
         }
       },
       {
-        title: 'Untuk siapa dashboard ini?',
-        body: `Statistic Dashboard dirancang untuk pengguna yang perlu melihat gambaran besar, bukan detail klinis.`,
-        stakeholders: [
-          { emoji: '📈', role: 'Manajemen RS', desc: 'Memantau volume dan efisiensi layanan radiologi untuk pengambilan keputusan strategis.' },
-          { emoji: '👨‍⚕️', role: 'Kepala Radiologi', desc: 'Evaluasi performa tim — radiolog dan teknisi — berdasarkan data TAT yang objektif.' },
-          { emoji: '💻', role: 'Tim IT / Admin', desc: 'Monitoring performa sistem dan identifikasi anomali operasional.' }
+        title: 'Tab Dashboard',
+        body: `Tab ini cocok digunakan untuk mengetahui kondisi layanan radiologi.`,
+        features: [
+          { icon: '🔢', name: 'Summary', desc: 'Total studi, total TAT, dan distribusi modality — semua dalam satu tampilan ringkas.' },
+          { icon: '🏆', name: 'Ranking', desc: 'Modality dan lokasi mana yang paling sibuk? Top 5 langsung kelihatan di sini.' },
+          { icon: '📈', name: 'Grafik analitik', desc: 'Lihat tren TAT dan distribusi prioritas studi — plus perbandingan dengan periode sebelumnya.' },
+          { icon: '👨‍⚕️', name: 'Performa tim', desc: 'TAT per radiolog dan per teknisi ditampilkan terpisah — jelas dan mudah dibandingkan.' }
+        ]
+      },
+      {
+        title: 'Tab Activity Log',
+        body: `Semua yang terjadi di sistem tercatat di sini.`,
+        features: [
+          { icon: '🕐', name: 'Kronologis', desc: 'Aktivitas tersusun rapi dari yang terbaru — gampang ditelusuri kapanpun butuh.' },
+          { icon: '🔐', name: 'Audit trail', desc: 'Butuh investigasi atau laporan audit? Data lengkap tersedia — tidak ada aksi yang tidak tercatat.' },
+          { icon: '👤', name: 'Identifikasi user', desc: 'Setiap aktivitas terhubung ke user yang melakukannya. Transparan dan akuntabel.' }
         ]
       }
     ]
