@@ -512,6 +512,30 @@ Mulai dari lacak perjalanan studi (dari studi masuk sampai laporan selesai), ber
           label: 'Tujuan',
           text: 'Memungkinkan admin atau tim support melacak perjalanan data, memverifikasi proses integrasi, dan mengidentifikasi sumber masalah ketika terjadi kendala pada workflow radiologi.'
         }
+      },
+      {
+        title: 'Glosarium',
+        body: `Istilah yang sering muncul di Statistic Dashboard.`,
+        glossary: [
+          { term: 'Statistic Dashboard', def: 'Modul yang menyajikan data performa layanan radiologi — untuk monitoring, audit, dan pengambilan keputusan manajemen.' },
+          { term: 'Tab Performance', def: 'Tab yang menampilkan perjalanan setiap studi secara detail, termasuk waktu per tahapan dan evaluasi performa tim.' },
+          { term: 'Tab Dashboard', def: 'Tab berisi ringkasan visual (overview) data performa dalam bentuk grafik dan indikator utama untuk monitoring cepat.' },
+          { term: 'Activity Log', def: 'Riwayat aktivitas dan perpindahan data di sistem AIRIS — dipakai admin untuk monitoring, audit, dan troubleshooting.' },
+          { term: 'TAT (Turnaround Time)', def: 'Total waktu penyelesaian pekerjaan dari proses awal hingga selesai. Metrik utama efisiensi radiologi yang paling sering ditanya manajemen.' },
+          { term: 'Bottleneck', def: 'Titik dalam alur kerja di mana proses paling sering macet atau melambat, sehingga memperlama penyelesaian studi.' },
+          { term: 'Modality', def: 'Jenis alat imaging yang digunakan untuk pemeriksaan — misalnya MR, XR, CT, dan USG.' },
+          { term: 'Guarantor', def: 'Penjamin biaya pemeriksaan pasien — misalnya BPJS, asuransi, atau umum.' },
+          { term: 'Top 5 Modality', def: 'Peringkat 5 modality dengan jumlah pemeriksaan terbanyak dalam periode tertentu.' },
+          { term: 'Top 5 Location', def: 'Peringkat 5 lokasi atau departemen rumah sakit (misalnya IGD, ICU) dengan jumlah pemeriksaan tertinggi.' },
+          { term: 'Top Accumulated T.A.T', def: 'Akumulasi waktu penyelesaian berdasarkan tahapan proses (Check In, Completed, Transcribed, Approved) beserta perbandingan antar periode.' },
+          { term: 'Priority', def: 'Tingkat urgensi pemeriksaan — Stat, High, Medium, atau Routine.' },
+          { term: 'Radiologist', def: 'Dokter spesialis radiologi yang membaca gambar dan membuat laporan. TAT-nya dihitung dari transcribed hingga approved.' },
+          { term: 'Technician', def: 'Radiografer yang mengoperasikan perangkat imaging. TAT-nya dihitung dari check-in hingga completed.' },
+          { term: 'Accession Number', def: 'Nomor unik yang mengidentifikasi setiap permintaan pemeriksaan/studi dalam sistem radiologi.' },
+          { term: 'Event Type', def: 'Jenis aktivitas atau event yang tercatat di Activity Log — digunakan sebagai filter pencarian log.' },
+          { term: 'Timestamp', def: 'Penanda waktu kapan sebuah aktivitas terjadi dan tercatat di sistem.' },
+          { term: 'Audit Trail', def: 'Rekam jejak lengkap seluruh aktivitas sistem yang bisa ditelusuri untuk keperluan investigasi atau audit.' }
+        ]
       }
     ]
   },
@@ -533,62 +557,44 @@ Mulai dari lacak perjalanan studi (dari studi masuk sampai laporan selesai), ber
       },
       {
         title: 'AI sebagai asisten, bukan pengganti',
-        body: `Semua fitur AI di AIRIS dirancang dengan satu prinsip: AI membantu, manusia memutuskan. Tidak ada keputusan klinis yang dibuat sepenuhnya oleh sistem. Radiolog tetap menjadi otoritas tunggal dalam diagnosis.`,
-        callout: {
-          type: 'decision',
-          label: 'Prinsip desain',
-          text: 'Human-in-the-loop: AI memberikan analisis awal, urgency score, dan segmentasi — radiolog yang memvalidasi, mengoreksi, dan mengesahkan.'
+        body: `AI memberikan analisis awal, urgency score, dan segmentasi radiolog yang memvalidasi, mengoreksi, dan mengesahkan. Tidak ada keputusan klinis yang dibuat sepenuhnya oleh sistem. Radiolog tetap menjadi otoritas tunggal dalam diagnosis.`,
+        image: {
+          src: 'AI_module.png',
+          alt: 'Halaman AI Modules – Settings: navigasi menu, daftar modul, konfigurasi, dan detail modul AI'
         }
       },
       {
-        title: 'Modul AI yang tersedia',
-        body: `AIRIS saat ini mendukung beberapa modul AI yang bisa diaktifkan sesuai kebutuhan fasilitas.`,
+        title: 'AI Modules – Settings',
+        body: `Halaman AI Modules – Settings digunakan untuk mengelola konfigurasi, status, dan pengaturan modul AI yang tersedia dalam sistem AIRIS PACS. Pada halaman ini, pengguna dapat mengaktifkan atau non-aktifkan otomatisasi AI serta melihat detail informasi dari setiap modul.`
+      },
+      {
+        title: '1. Panel Daftar Modul (Sidebar Kiri)',
+        body: `Di sisi kiri terdapat daftar kategori dan modul AI. Pengguna dapat memilih modul tertentu untuk melihat detail konfigurasi dan statusnya.`,
         features: [
-          { icon: '🫁', name: 'CXR (Chest X-Ray)', desc: 'Analisis otomatis foto thorax — deteksi temuan seperti atelectasis, consolidation, dan pneumothorax.' },
-          { icon: '🧠', name: 'CT Brain Hemorrhage', desc: 'Deteksi perdarahan otak pada CT scan kepala.' },
-          { icon: '🫘', name: 'CT Kidney Stones', desc: 'Identifikasi batu ginjal pada CT scan abdomen.' },
-          { icon: '🔬', name: 'CT Lung Nodules', desc: 'Deteksi nodul paru pada CT scan thorax.' }
+          { icon: '🫁', name: 'CR / CXR', desc: 'Kategori modul AI untuk pemeriksaan radiografi / chest X-ray.' },
+          { icon: '🧠', name: 'CT', desc: 'Mencakup modul Brain Hemorrhage, Kidney Stones, dan Lung Nodules.' }
+        ]
+      },
+      {
+        title: '2. AI Modules States and Configurations',
+        body: `Bagian ini menampilkan pengaturan utama dari modul AI yang dipilih.`,
+        features: [
+          { icon: '🔄', name: 'Auto-generate AI (Toggle ON/OFF)', desc: 'Jika diaktifkan, sistem akan secara otomatis menjalankan modul AI untuk setiap aktivitas/studi yang masuk tanpa perlu trigger manual.' }
         ],
         callout: {
           type: 'tip',
-          label: 'Auto-generate AI',
-          text: 'Setiap modul bisa diatur untuk berjalan otomatis saat studi masuk — tanpa perlu trigger manual. Konfigurasi ada di halaman AI Modules Settings.'
+          label: 'Deskripsi',
+          text: 'AI is generated automatically for all users activities.'
         }
       },
       {
-        title: 'Urgency Score: triage otomatis',
-        body: `Kolom Urgency Score di AIRIS Worklist adalah hasil kerja AI — skala 1 sampai 3 yang menunjukkan seberapa mendesak sebuah studi perlu dibaca.`,
+        title: '3. Description (Informasi Modul AI)',
+        body: `Bagian ini menampilkan detail dari modul AI yang dipilih, meliputi:`,
         features: [
-          { icon: '🟢', name: 'Score 1 — Routine', desc: 'Tidak ada temuan mendesak. Studi bisa dibaca sesuai antrian normal.' },
-          { icon: '🟡', name: 'Score 2 — Moderate', desc: 'Ada temuan yang perlu diperhatikan. Pertimbangkan untuk diprioritaskan.' },
-          { icon: '🔴', name: 'Score 3 — High', desc: 'Temuan kritis terdeteksi. Studi ini perlu dibaca sesegera mungkin.' }
-        ]
-      },
-      {
-        title: 'Membaca AI Explanation',
-        body: `Di tab AI Explanation pada panel bawah worklist, radiolog bisa melihat hasil analisis AI secara lengkap untuk setiap studi yang dipilih.`,
-        features: [
-          { icon: '📊', name: 'Status & Urgency', desc: 'Konfirmasi proses AI sudah selesai dan level urgency yang terdeteksi.' },
-          { icon: '📝', name: 'Summary', desc: 'Ringkasan temuan dalam bahasa natural — misalnya: atelectasis di lobus kanan bawah.' },
-          { icon: '🎯', name: 'Detail analisis', desc: 'Probabilitas temuan, tingkat ketidakpastian, dan adjusted score untuk setiap area yang dianalisis.' }
-        ]
-      },
-      {
-        title: 'AI Segmentation di Viewer',
-        body: `Untuk studi yang diproses modul segmentasi, hasil tampil sebagai overlay berwarna langsung di atas gambar DICOM di viewer. Setiap warna merepresentasikan area anatomi yang berbeda.`,
-        callout: {
-          type: 'tip',
-          label: 'Cara mengaksesnya',
-          text: 'Buka studi di viewer → pilih series dengan label segmentasi di panel kiri → overlay langsung muncul di atas gambar. Nilai CTR dan ukuran organ ditampilkan otomatis.'
-        }
-      },
-      {
-        title: 'Feedback ke AI: cara radiolog membantu AI berkembang',
-        body: `Setiap hasil AI bisa dinilai oleh radiolog. Feedback ini bukan formalitas — ini data nyata yang digunakan tim AIRIS untuk meningkatkan akurasi model ke depannya.`,
-        features: [
-          { icon: '👍', name: 'Like', desc: 'Hasil AI sesuai dengan temuan klinis. Tandai sebagai konfirmasi positif.' },
-          { icon: '👎', name: 'Dislike', desc: 'Hasil AI kurang akurat atau tidak relevan. Bisa ditambahkan catatan koreksi.' },
-          { icon: '✍️', name: 'Radiologist Feedback', desc: 'Kolom teks untuk menambahkan koreksi, konteks klinis, atau catatan tambahan yang tidak tertangkap AI.' }
+          { icon: '🏷️', name: 'AI Module\u2019s Name', desc: 'Nama modul AI (contoh: CXR).' },
+          { icon: '✅', name: 'Status', desc: 'Status langganan modul. Subscribed berarti modul aktif dan dapat digunakan.' },
+          { icon: 'ℹ️', name: 'Informasi Tambahan', desc: 'Notifikasi bahwa modul dasar aktif secara default dan dapat dihentikan (unsubscribe) jika diperlukan.' },
+          { icon: '📄', name: 'License Type', desc: 'Jenis lisensi modul (contoh: Free).' }
         ]
       }
     ]
