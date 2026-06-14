@@ -596,6 +596,68 @@ Mulai dari lacak perjalanan studi (dari studi masuk sampai laporan selesai), ber
           { icon: 'ℹ️', name: 'Informasi Tambahan', desc: 'Notifikasi bahwa modul dasar aktif secara default dan dapat dihentikan (unsubscribe) jika diperlukan.' },
           { icon: '📄', name: 'License Type', desc: 'Jenis lisensi modul (contoh: Free).' }
         ]
+      },
+      {
+        title: 'AI Job Management',
+        body: `Halaman AI Job Management digunakan untuk memantau dan mengelola proses eksekusi modul AI pada setiap pemeriksaan. Halaman ini menampilkan informasi detail terkait status, performa, serta hasil dari setiap job AI.`,
+        image: {
+          src: 'AI_job.png',
+          alt: 'Halaman AI Job Management: fitur filter dan tabel job AI'
+        }
+      },
+      {
+        title: 'A. Fitur Filter',
+        body: `Pada bagian atas halaman terdapat fitur filter yang digunakan untuk menyaring data, meliputi:`,
+        features: [
+          { icon: '📅', name: 'Check In Time Date', desc: 'Menentukan rentang tanggal berdasarkan waktu check-in.' },
+          { icon: '🩻', name: 'Modality', desc: 'Memfilter berdasarkan jenis pemeriksaan.' },
+          { icon: '🤖', name: 'AI Module', desc: 'Memilih modul AI yang ingin ditampilkan.' },
+          { icon: '🚦', name: 'Status', desc: 'Memfilter berdasarkan status job: In Queue, In Process, Completed, Failed, dan Canceled.' },
+          { icon: '📊', name: 'Excel', desc: 'Digunakan untuk mengekspor data ke dalam format Excel.' }
+        ]
+      },
+      {
+        title: 'B. Tabel AI Job',
+        body: `Tabel AI Job menampilkan informasi detail setiap proses AI.`
+      },
+      {
+        title: 'Informasi Dasar',
+        features: [
+          { icon: '🆔', name: 'Jobs ID', desc: 'Nomor unik dari job AI.' },
+          { icon: '👤', name: 'Patient ID', desc: 'Identitas pasien.' },
+          { icon: '📝', name: 'Patient Name', desc: 'Nama pasien.' },
+          { icon: '🩻', name: 'Modality', desc: 'Jenis pemeriksaan.' },
+          { icon: '🤖', name: 'AI Module', desc: 'Modul AI yang digunakan.' }
+        ]
+      },
+      {
+        title: 'Informasi Waktu Proses',
+        features: [
+          { icon: '⏱️', name: 'Check In Time', desc: 'Waktu saat proses AI dimulai.' },
+          { icon: '✅', name: 'Completed Time', desc: 'Waktu saat proses AI selesai.' },
+          { icon: '⏳', name: 'Waiting Time', desc: 'Lama waktu job berada dalam antrian sebelum diproses.' },
+          { icon: '🕒', name: 'Total Running Time', desc: 'Total durasi proses AI berjalan.' }
+        ]
+      },
+      {
+        title: 'Informasi Status dan Performa',
+        body: `Status proses AI:`,
+        features: [
+          { icon: '🟢', name: 'Completed', desc: 'Proses selesai dengan berhasil.' },
+          { icon: '🔴', name: 'Failed', desc: 'Proses gagal.' },
+          { icon: '🟡', name: 'In Queue', desc: 'Dalam antrian.' },
+          { icon: '🔵', name: 'In Process', desc: 'Sedang diproses.' },
+          { icon: '⚪', name: 'Canceled', desc: 'Proses dibatalkan.' },
+          { icon: '💻', name: 'Avg CPU/GPU', desc: 'Menampilkan rata-rata penggunaan resource (CPU/GPU) selama proses AI berjalan.' },
+          { icon: '⭐', name: 'Priority', desc: 'Menunjukkan tingkat prioritas job (jika tersedia).' }
+        ]
+      },
+      {
+        title: 'Informasi Error dan Aksi',
+        features: [
+          { icon: '⚠️', name: 'Error Code and Message', desc: 'Menampilkan pesan kesalahan apabila proses AI gagal. Informasi ini dapat digunakan untuk analisis dan troubleshooting.' },
+          { icon: '🔧', name: 'Action', desc: 'Menyediakan tombol aksi untuk melihat detail tambahan atau melakukan tindakan tertentu pada job AI.' }
+        ]
       }
     ]
   },
