@@ -423,18 +423,34 @@ Namun saat mulai digunakan oleh radiolog, ternyata kebutuhan di lapangan berbeda
       },
       {
         title: 'Tab Performance',
-        body: `Kenapa ya terkadang sebuah laporan pasien lama selesai? Bagaimana evaluasi performa tim bulan ini? Semua ditampilkan disini.`,
+        body: `Kenapa ya terkadang sebuah laporan pasien lama selesai? Bagaimana evaluasi performa tim bulan ini? Semua ditampilkan disini.`
+      },
+      {
+        image: {
+          src: 'table_performance.png',
+          alt: 'Tabel data performa per studi di Tab Performance'
+        }
+      },
+      {
+        callout: {
+          type: 'info',
+          label: 'Tips',
+          text: 'Filter dulu datanya — by institusi, lokasi, modality, atau approver — baru export ke Excel kalau mau analisis lebih dalam di luar sistem.'
+        }
+      },
+      {
         features: [
           { icon: '🗺️', name: 'Lacak perjalanan studi', desc: 'Dari studi masuk sampai laporan selesai, semua tahapan tercatat. Tidak ada yang terlewat.' },
           { icon: '⏱️', name: 'Waktu per tahapan', desc: 'Tahu persis berapa lama tiap proses — check-in, pembacaan, penulisan laporan, sampai approval.' },
           { icon: '📐', name: 'Turnaround Time (TAT)', desc: 'Ukur TAT per studi maupun per periode. Ini angka yang paling sering ditanya manajemen.' },
           { icon: '🔍', name: 'Temukan bottleneck', desc: 'Lihat di mana proses paling sering macet — biar bisa diperbaiki sebelum jadi masalah besar.' },
           { icon: '👥', name: 'Evaluasi performa tim', desc: 'Lihat siapa yang paling cepat dan siapa yang butuh support — berdasarkan data, bukan asumsi.' }
-        ],
-        callout: {
-          type: 'info',
-          label: 'Tips',
-          text: 'Filter dulu datanya — by institusi, lokasi, modality, atau approver — baru export ke Excel kalau mau analisis lebih dalam di luar sistem.'
+        ]
+      },
+      {
+        image: {
+          src: 'TAT.png',
+          alt: 'Visualisasi Turnaround Time (TAT) per tahapan studi di Tab Performance'
         }
       },
       {
