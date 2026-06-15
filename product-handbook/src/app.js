@@ -23,7 +23,6 @@
     { tag: 'story', label: 'Design Story' },
     { tag: 'core', label: 'Core Modules' },
     { tag: 'support', label: 'Supporting Modules' },
-    { tag: 'appendix', label: 'Appendix' },
   ];
 
   // ── Helpers ──

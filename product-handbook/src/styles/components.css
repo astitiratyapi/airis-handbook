@@ -106,11 +106,6 @@
   background: var(--accent-orange-dim);
 }
 
-.chapter-tag[data-tag="appendix"] {
-  color: var(--text-muted);
-  background: var(--bg-elevated);
-}
-
 .chapter-title {
   font-size: var(--text-2xl);
   margin-bottom: var(--space-3);
