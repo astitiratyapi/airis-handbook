@@ -773,42 +773,5 @@ Mulai dari lacak perjalanan studi (dari studi masuk sampai laporan selesai), ber
         ]
       }
     ]
-  },
-  {
-    id: 'appendix',
-    num: '07',
-    tag: 'appendix',
-    tagLabel: 'Appendix',
-    title: 'Referensi & Glosarium',
-    desc: 'Kamus istilah, design system ringkas, dan sumber daya tambahan.',
-    sections: [
-      {
-        title: 'Glosarium istilah PACS & radiologi',
-        glossary: [
-          { term: 'PACS', def: 'Picture Archiving and Communication System — sistem penyimpanan dan distribusi gambar medis digital.' },
-          { term: 'DICOM', def: 'Digital Imaging and Communications in Medicine — standar format file gambar medis.' },
-          { term: 'CTR', def: 'Cardiothoracic Ratio — rasio lebar jantung terhadap lebar thorax, marker penting kardiomegali.' },
-          { term: 'Worklist', def: 'Daftar studi yang perlu dibaca, diurutkan berdasarkan prioritas.' },
-          { term: 'Modality', def: 'Jenis alat imaging: CR (X-ray), CT, MRI, US (Ultrasound), dll.' },
-          { term: 'TAT', def: 'Turnaround Time — waktu dari studi masuk hingga laporan selesai.' },
-          { term: 'Smart Queue', def: 'Algoritma AIRIS untuk mengurutkan worklist berdasarkan urgency dan kritikalitas klinis.' },
-          { term: 'AI Overlay', def: 'Visualisasi hasil segmentasi dan analisis AI yang ditampilkan di atas gambar DICOM.' },
-        ]
-      },
-      {
-        title: 'Design tokens ringkas',
-        body: 'Referensi cepat untuk designer dan developer yang bekerja pada AIRIS.',
-        swatches: [
-          { color: '#FFFFFF', label: 'bg-base' },
-          { color: '#F8F9FA', label: 'bg-surface' },
-          { color: '#F1F3F5', label: 'bg-elevated' },
-          { color: '#1B51D8', label: 'accent-blue' },
-          { color: '#E86A1A', label: 'accent-orange' },
-          { color: '#6B3FA0', label: 'accent-purple' },
-          { color: '#46B740', label: 'accent-green' },
-          { color: '#E6D728', label: 'accent-yellow' },
-        ]
-      }
-    ]
   }
 ];
